@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mark Alexander · I fix things for a living</title>
-<meta name="description" content="Mark Isidore Nicholas Alexander: full-stack engineer and DevOps in Bangalore. Builds and runs a SaaS used by 300+ car workshops, and makes small, careful open-source tools.">
+<title>Mark Alexander · I build things, and fix the ones that break</title>
+<meta name="description" content="Mark Isidore Nicholas Alexander: software engineer in Bangalore. Builds web apps and looks after servers for a living, and makes small, careful tools and open-source fixes at home.">
 <meta name="author" content="Mark Isidore Nicholas Alexander">
-<meta name="theme-color" content="#efe6d4">
+<meta name="theme-color" content="#fbf7ee">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mark Alexander · I fix things for a living">
-<meta property="og:description" content="Full-stack engineer and DevOps in Bangalore. Job cards, service history and the things I build at home.">
+<meta property="og:title" content="Mark Alexander · I build things, and fix the ones that break">
+<meta property="og:description" content="Software engineer in Bangalore. The small tools I build at home, my open-source fixes and my day job.">
 <meta property="og:image" content="https://mark-alexander-hub.github.io/img/og.jpg">
-<meta property="og:image:alt" content="Mark Alexander: I fix things for a living. A job card from Mark’s Fix-it Workshop, Bangalore.">
+<meta property="og:image:alt" content="Mark Alexander, software engineer in Bangalore: I build things, and fix the ones that break.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,158 +38,73 @@
 
 <header class="topbar">
   <div class="topbar-in wrap">
-    <a class="patch" href="#top" aria-label="Mark Alexander, back to the top"><span aria-hidden="true">Mark</span></a>
+    <a class="logo" href="#top" aria-label="Mark Alexander, back to the top">
+      <svg class="logo-svg" viewBox="0 0 178 56" aria-hidden="true" focusable="false">
+        <circle class="logo-badge" cx="28" cy="28" r="24.5" fill="#f2b134" stroke="#24211c" stroke-width="3"/>
+        <circle cx="28" cy="28" r="20" fill="none" stroke="#24211c" stroke-width="1.1" stroke-dasharray="2.2 2.6"/>
+        <path d="M15.5 34 V14.5 L28 27 L40.5 14.5 V34" fill="none" stroke="#24211c" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M17 40.2 H36.5" stroke="#24211c" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M35.5 36 a4.6 4.6 0 1 1 0 8.4 l1.4 -2.6 h2.4 v-3.2 h-2.4 z" fill="#24211c"/>
+        <text x="62" y="27" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="25" letter-spacing=".5" fill="currentColor">MARK</text>
+        <text x="62" y="46" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="15.5" letter-spacing="2.4" fill="currentColor">ALEXANDER</text>
+      </svg>
+    </a>
     <nav class="nav" aria-label="Sections">
-      <a href="#work">Day job</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Things I made</a>
       <a href="#upstream">Open source</a>
-      <a href="#toolbox">Toolbox</a>
+      <a href="#work">Day job</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Say hello</a>
     </nav>
     <button class="switch" type="button" aria-pressed="false">
       <span class="switch-plate" aria-hidden="true"><span class="switch-rocker"></span><span class="switch-dot"></span></span>
-      <span class="switch-label">Night shift</span>
+      <span class="switch-label">Night mode</span>
     </button>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- HERO: who I am, plus the job card -->
-  <section class="hero wrap" id="top" aria-labelledby="name">
-    <div class="hero-text">
-      <p class="hello hand"><span lang="kn">ನಮಸ್ಕಾರ</span>, I’m</p>
-      <h1 class="name" id="name">Mark <span>Alexander</span></h1>
-      <p class="tagline hand">I fix things for a living.
-        <svg class="squiggle" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><path d="M3 10 C 40 3, 72 15, 112 8 S 182 3, 222 9 S 281 13, 297 6"/></svg>
-      </p>
-      <p class="lede">Full-stack engineer and DevOps in Bangalore. By day I build and run a SaaS that <strong>300+ car workshops</strong> use, on 10 servers I look after. In my own time I build small, careful tools and send fixes to open-source projects.</p>
-      <div class="cta">
-        <a class="btn btn-yellow" href="#projects">See the work</a>
-        <a class="btn btn-plain" href="#contact">Say hello</a>
+  <!-- HERO: hello, and a few stickers about me -->
+  <section class="hero" id="top" aria-labelledby="name">
+    <div class="hero-in wrap">
+      <div class="hero-text">
+        <p class="hello hand"><span lang="kn">ನಮಸ್ಕಾರ</span>, I’m</p>
+        <h1 class="name" id="name">Mark <span>Alexander</span></h1>
+        <p class="tagline hand">I build things, and fix the ones that break.
+          <svg class="squiggle" viewBox="0 0 300 16" aria-hidden="true" focusable="false"><path d="M3 10 C 40 3, 72 15, 112 8 S 182 3, 222 9 S 281 13, 297 6"/></svg>
+        </p>
+        <p class="lede">Software engineer in Bangalore, 5+ years in. I make web apps and look after servers for a living. At home I build small tools, give old phones a second life and send fixes to open-source projects.</p>
+        <div class="cta">
+          <a class="btn btn-yellow" href="#projects">See what I’ve made</a>
+          <a class="btn btn-plain" href="#contact">Say hello</a>
+        </div>
       </div>
-      <ul class="hero-meta">
-        <li>Bangalore, India</li>
-        <li>5+ years on the job</li>
-        <li>English, Hindi, Kannada, Tamil</li>
+      <p class="sr-only">A few things about me:</p>
+      <ul class="stickers">
+        <li class="sticker st-yellow" style="--r:-6deg">Slow-PC fixer<small>500+ downloads of WinVitals</small></li>
+        <li class="sticker st-pink st-round" style="--r:8deg">8 PRs merged<small>in open source</small></li>
+        <li class="sticker st-blue" style="--r:4deg">Old-phone doctor<small>custom ROMs, car screens</small></li>
+        <li class="sticker st-cream" style="--r:-3deg"><span lang="kn">ಕನ್ನಡ</span> · <span lang="ta">தமிழ்</span> · <span lang="hi">हिंदी</span> · English<small>four languages</small></li>
+        <li class="sticker st-green st-round" style="--r:-10deg">Home server<small>looked after like work</small></li>
+        <li class="sticker st-yellow" style="--r:5deg">Made in Bangalore</li>
       </ul>
     </div>
-
-    <div class="clipboard" data-reveal>
-      <svg class="clip" viewBox="0 0 170 60" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset=".55" stop-color="#b9bfc6"/><stop offset="1" stop-color="#8b929a"/></linearGradient></defs>
-        <path d="M54 24 C 62 3, 108 3, 116 24" fill="none" stroke="#5b6168" stroke-width="8" stroke-linecap="round"/>
-        <path d="M54 24 C 62 3, 108 3, 116 24" fill="none" stroke="url(#g-steel)" stroke-width="4" stroke-linecap="round"/>
-        <rect x="14" y="21" width="142" height="32" rx="8" fill="url(#g-steel)" stroke="#5b6168" stroke-width="2"/>
-        <rect x="24" y="27" width="122" height="5" rx="2.5" fill="#fff" opacity=".6"/>
-        <circle cx="30" cy="41" r="4" fill="#6b7179"/><circle cx="140" cy="41" r="4" fill="#6b7179"/>
-      </svg>
-      <div class="jobcard">
-        <div class="jc-head">
-          <div>
-            <p class="jc-shop">Mark’s Fix-it Workshop</p>
-            <p class="jc-sub">Bangalore · since 2021</p>
-          </div>
-          <p class="jc-no">Job card<span>No. 0001</span></p>
-        </div>
-        <dl class="jc-rows">
-          <div><dt>Customer</dt><dd class="hand w" style="--w:0">you</dd></div>
-          <div><dt>Vehicle</dt><dd class="hand w" style="--w:1">your product, your servers, that old phone</dd></div>
-          <div><dt>Complaint</dt><dd class="hand w" style="--w:2">“It’s slow, it breaks at 2 am, and nobody knows why.”</dd></div>
-          <div><dt>Work done</dt><dd class="hand w" style="--w:3"><ul class="ticks"><li>found the real cause</li><li>fixed it, with a way back</li><li>checked it stays fixed</li></ul></dd></div>
-          <div><dt>Parts</dt><dd class="hand w" style="--w:4">PHP&nbsp;· MySQL&nbsp;· JavaScript&nbsp;· Linux&nbsp;· GCP</dd></div>
-          <div><dt>Mechanic</dt><dd class="hand w" style="--w:5">Mark Isidore Nicholas Alexander</dd></div>
-          <div class="jc-status"><dt>Status</dt><dd><span class="stamp stamp-red" data-thud style="--r:-7deg;--d:1.2s">Quality<br>checked</span><span class="sign hand" aria-hidden="true">Mark</span></dd></div>
-        </dl>
-      </div>
-    </div>
   </section>
 
-  <!-- ODOMETER: the big numbers -->
-  <section class="odo" aria-label="Numbers from the day job" data-reveal>
-    <ul class="odo-list wrap">
-      <li><span class="odo-num" data-odo>300+</span><span class="odo-label">car workshops on the platform</span></li>
-      <li><span class="odo-num" data-odo>10</span><span class="odo-label">production servers I look after</span></li>
-      <li><span class="odo-num" data-odo>27.2M</span><span class="odo-label">part rows refreshed in 49 minutes, 0&nbsp;failures</span></li>
-      <li><span class="odo-num" data-odo>8</span><span class="odo-label">pull requests merged into other people’s projects</span></li>
-    </ul>
-  </section>
-
-  <!-- WORK: service history -->
-  <section class="work wrap" id="work" aria-labelledby="work-h">
-    <div class="section-head">
-      <h2 id="work-h">Service history</h2>
-      <p class="note hand"><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M56 6 C 40 4, 20 10, 10 30"/><path d="M5 20 L 9 31 L 20 26"/></svg>the day job, in one booklet</p>
-    </div>
-    <div class="booklet">
-      <div class="booklet-head">
-        <div>
-          <h3>Senior Software Engineer &amp; Team Lead</h3>
-          <p class="booklet-where">A Bangalore SaaS company for car workshops · Sep 2021 – now</p>
-        </div>
-        <p class="booklet-no">Record<span>2021–26</span></p>
-      </div>
-      <p class="booklet-intro">One multi-tenant platform, 300+ workshops, 10 servers: job cards, invoices, inventory, GST and the messages that go out to customers. I work on all of it, from the screens to the servers.</p>
-      <ol class="log">
-        <li class="entry" data-reveal>
-          <div><h4>Big upgrade</h4><p>Moved a 300+ workshop client off a codebase 17 months out of date: 330 of 330 database schemas migrated in about 28 minutes, then 311 workshops cut over.</p></div>
-          <span class="stamp stamp-green" data-thud style="--r:-8deg">0 errors</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Replica rescue</h4><p>A database replica had fallen 28,664 seconds behind. Found the cause and had it caught up in about 20 seconds.</p></div>
-          <span class="stamp stamp-blue" data-thud style="--r:5deg">20 sec</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>27.2 million rows</h4><p>Refreshed prices on 27.2M part rows across 166 workshops in 49 minutes, set-based instead of row by row, and re-checked: no mismatches.</p></div>
-          <span class="stamp stamp-green" data-thud style="--r:-4deg">0 failures</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Monitoring in a day</h4><p>Health checks every 90 seconds on 10 servers, an off-box watchdog on 8 sites, and a post-mortem after every unplanned reboot.</p></div>
-          <span class="stamp stamp-red" data-thud style="--r:7deg">1 day</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Backups that restore</h4><p>Rewrote backups on 8 servers with verified uploads: 319 of 319 databases on the largest server in under 16 minutes, dumps checked restorable.</p></div>
-          <span class="stamp stamp-blue" data-thud style="--r:-6deg">319/319</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Security sprint</h4><p>An outside-in exposure audit and fixes across 9 servers in 5 days. A critical PHP bug (CVSS 9.2) closed on all 10 servers within 4 days, one server at a time.</p></div>
-          <span class="stamp stamp-red" data-thud style="--r:4deg">4 days</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Faster screens</h4><p>Parts search from 5–10 s to 100–200 ms. A page that made 26 requests now makes 1. A client report from 23 s to 6–7 s.</p></div>
-          <span class="stamp stamp-purple" data-thud style="--r:-7deg">26 → 1</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>GST and e-invoices</h4><p>Own 11 GST reports. Merged 4 old e-invoice programs into one, and after a totals fix re-checked 537 of 537 past invoices: identical.</p></div>
-          <span class="stamp stamp-green" data-thud style="--r:6deg">537/537</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Privacy law, done carefully</h4><p>DPDPA controls for a large client, including a 90-day password reset on 166 live workshops, with dry runs and a scripted rollback.</p></div>
-          <span class="stamp stamp-blue" data-thud style="--r:-5deg">166 live</span>
-        </li>
-        <li class="entry" data-reveal>
-          <div><h4>Tools for the team</h4><p>Brought AI-assisted workflows to the team, including Usage Pacer, a live AI budget dashboard on 7 machines, and server runbooks.</p></div>
-          <span class="stamp stamp-purple" data-thud style="--r:5deg">in use</span>
-        </li>
-      </ol>
-      <p class="also"><strong>Also on the job sheet:</strong> job scheduling, invoicing, inventory, vendor management, WhatsApp, SMS and email messages, Tally ERP export, webhook routing with idempotent orders, a PDF invoice reader, sales returns with GST credit notes, and a short-link service on 101 of 101 workshops of one network.</p>
-    </div>
-  </section>
-
-  <!-- PROJECTS: the workbench -->
+  <!-- PROJECTS: things I made at home -->
   <section class="projects wrap" id="projects" aria-labelledby="projects-h">
     <div class="section-head">
-      <h2 id="projects-h">On the workbench</h2>
+      <h2 id="projects-h">Things I made</h2>
       <p class="note hand"><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M56 6 C 40 4, 20 10, 10 30"/><path d="M5 20 L 9 31 L 20 26"/></svg>made at home; most began as an annoyance</p>
     </div>
 
-    <div class="bays" role="group" aria-label="Show projects by bay">
-      <button type="button" class="bay" data-bay="all" aria-pressed="true">All jobs <span class="count">11</span></button>
-      <button type="button" class="bay" data-bay="pc" aria-pressed="false">Bay 1 · PC <span class="count">3</span></button>
-      <button type="button" class="bay" data-bay="phone" aria-pressed="false">Bay 2 · Phone <span class="count">3</span></button>
-      <button type="button" class="bay" data-bay="web" aria-pressed="false">Bay 3 · Web <span class="count">4</span></button>
-      <button type="button" class="bay" data-bay="data" aria-pressed="false">Bay 4 · Data <span class="count">2</span></button>
+    <div class="bays" role="group" aria-label="Show projects by kind">
+      <button type="button" class="bay" data-bay="all" aria-pressed="true">Everything <span class="count">11</span></button>
+      <button type="button" class="bay" data-bay="pc" aria-pressed="false">For PC <span class="count">3</span></button>
+      <button type="button" class="bay" data-bay="phone" aria-pressed="false">For phones <span class="count">3</span></button>
+      <button type="button" class="bay" data-bay="web" aria-pressed="false">For the web <span class="count">4</span></button>
+      <button type="button" class="bay" data-bay="data" aria-pressed="false">Data <span class="count">2</span></button>
     </div>
     <p class="bay-status" role="status" aria-live="polite"></p>
 
@@ -197,9 +112,9 @@
       <li class="card paper-white" data-bay="pc">
         <article aria-labelledby="p-winvitals">
           <figure class="polaroid"><img src="img/winvitals.webp" width="720" height="540" loading="lazy" decoding="async" alt="WinVitals Home screen: a health ring, free space, memory, uptime and battery, with Diagnose, Clean up and Speed up below."><figcaption class="hand">the Home screen</figcaption></figure>
-          <p class="card-no">Job 01 · Bay 1</p>
+          <p class="card-no">No. 01 · PC</p>
           <h3 id="p-winvitals">WinVitals</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“This PC got slow and nobody can tell me why.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“This PC got slow and nobody can tell me why.”</span></p>
           <p class="done">Diagnoses, cleans up and speeds up a Windows PC, in plain English: 12 checks and 23 fixes you can undo, with a restore point first. 500+ downloads.</p>
           <p class="install"><button type="button" class="copy" data-copy="winget install winvitals" aria-label="Copy the install command: winget install winvitals"><span aria-hidden="true">&gt;</span> winget install winvitals</button></p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>C#</li><li>WPF</li><li>.NET</li></ul>
@@ -213,9 +128,9 @@
       <li class="card paper-yellow" data-bay="pc">
         <article aria-labelledby="p-salvage">
           <figure class="polaroid"><img src="img/salvage.webp" width="720" height="540" loading="lazy" decoding="async" alt="salvage copying a damaged disc: a map of green blocks with a few red unreadable ones, and a recovery report below."><figcaption class="hand">a bad disc, sector by sector</figcaption></figure>
-          <p class="card-no">Job 02 · Bay 1</p>
+          <p class="card-no">No. 02 · PC</p>
           <h3 id="p-salvage">salvage</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“The old disc won’t read, and the photos are on it.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“The old disc won’t read, and the photos are on it.”</span></p>
           <p class="done">Careful, resumable data recovery for CDs, DVDs, hard disks, USB sticks, memory cards and Android phones. It only ever reads, and it can rebuild broken JPEG and PNG pieces. 107 tests.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>Python</li><li>Windows</li></ul>
           <div class="card-foot">
@@ -228,9 +143,9 @@
       <li class="card paper-pink" data-bay="web">
         <article aria-labelledby="p-jodi">
           <figure class="polaroid"><img src="img/jodi.webp" width="720" height="540" loading="lazy" decoding="async" alt="Three Jodi phone screens: the singles at one wedding, one guest's card, and an It's a jodi! match screen."><figcaption class="hand">“It’s a jodi!”</figcaption></figure>
-          <p class="card-no">Job 03 · Bay 3</p>
+          <p class="card-no">No. 03 · Web</p>
           <h3 id="p-jodi">Jodi</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“500 guests at a wedding, 100 of them single, and nobody learns a name.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“500 guests at a wedding, 100 of them single, and nobody learns a name.”</span></p>
           <p class="done">A free, private singles’ corner for one wedding. Guests scan a QR code; contact details are shared only when two people like each other. In English, Hindi, Kannada and Tamil.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>JavaScript</li><li>Cloudflare Workers</li></ul>
           <div class="card-foot">
@@ -243,9 +158,9 @@
       <li class="card paper-blue" data-bay="phone web">
         <article aria-labelledby="p-honk">
           <figure class="polaroid"><img src="img/honk-orchestra.webp" width="720" height="540" loading="lazy" decoding="async" alt="Honk Orchestra on two phones: comic-style bursts like PEEP and PING for sounds it heard, and a DJ deck with faders."><figcaption class="hand">a horn became a beat</figcaption></figure>
-          <p class="card-no">Job 04 · Bay 2</p>
+          <p class="card-no">No. 04 · Phone</p>
           <h3 id="p-honk">Honk Orchestra</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“Bangalore traffic is so loud.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“Bangalore traffic is so loud.”</span></p>
           <p class="done">The street is the band: it hears horns, whistles and chirps and turns them into music, live. Collect sounds through the day, then make a song from them.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>Web Audio</li><li>JavaScript</li><li>Android</li></ul>
           <div class="card-foot">
@@ -258,9 +173,9 @@
       <li class="card paper-white" data-bay="phone">
         <article aria-labelledby="p-homesense">
           <figure class="polaroid"><img src="img/home-sense.webp" width="720" height="540" loading="lazy" decoding="async" alt="Home Sense on two phones: Wi-Fi Walk drawing a signal map of a walked path, and Drill Safe showing 31 microtesla, metal here."><figcaption class="hand">Wi-Fi Walk + Drill Safe</figcaption></figure>
-          <p class="card-no">Job 05 · Bay 2</p>
+          <p class="card-no">No. 05 · Phone</p>
           <h3 id="p-homesense">Home Sense</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“Where’s the Wi-Fi dead spot? Is there a pipe behind this wall?”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“Where’s the Wi-Fi dead spot? Is there a pipe behind this wall?”</span></p>
           <p class="done">Three tools from your phone’s own sensors: a Wi-Fi map that draws itself as you walk, a metal finder for walls before you drill, and a mosquito radar that listens for the buzz. No internet permission.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>Kotlin</li><li>Android sensors</li></ul>
           <div class="card-foot">
@@ -273,9 +188,9 @@
       <li class="card paper-yellow" data-bay="web">
         <article aria-labelledby="p-polyglot">
           <figure class="polaroid"><img src="img/polyglot-dsa.webp" width="720" height="540" loading="lazy" decoding="async" alt="Polyglot DSA home page: Learn data structures in the language you think in, with lesson cards for array, linked list, stack, queue, heap and hash map."><figcaption class="hand">lessons in 5 languages</figcaption></figure>
-          <p class="card-no">Job 06 · Bay 3</p>
+          <p class="card-no">No. 06 · Web</p>
           <h3 id="p-polyglot">Polyglot DSA</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“Why learn data structures only in English?”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“Why learn data structures only in English?”</span></p>
           <p class="done">Six data structures you can play with, explained in English, Hindi, Kannada, Tamil and Sanskrit, with the same code in Python, C++, Java, JavaScript and PHP.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>JavaScript</li><li>GitHub Pages</li></ul>
           <div class="card-foot">
@@ -288,9 +203,9 @@
       <li class="card paper-pink" data-bay="web">
         <article aria-labelledby="p-church">
           <figure class="polaroid"><img src="img/church.webp" width="720" height="540" loading="lazy" decoding="async" alt="St. Anthony's Church website on two phones, the same page in English and in Kannada."><figcaption class="hand">English and <span lang="kn">ಕನ್ನಡ</span></figcaption></figure>
-          <p class="card-no">Job 07 · Bay 3</p>
+          <p class="card-no">No. 07 · Web</p>
           <h3 id="p-church">St. Anthony’s Church</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“The parish needs a website people can read in their own language.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“The parish needs a website people can read in their own language.”</span></p>
           <p class="done">A pro bono site for a parish in Bangalore, in English, Kannada and Tamil, with Mass timings and a church calendar that works out the seasons and feast days by itself.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <div class="card-foot">
@@ -303,9 +218,9 @@
       <li class="card paper-blue" data-bay="phone">
         <article aria-labelledby="p-spareeye">
           <figure class="polaroid"><img src="img/spare-eye.webp" width="720" height="540" loading="lazy" decoding="async" alt="Spare Eye on two phones: Watching Home with a Disarm button, and the camera settings with sensitivity and Arm in 20 seconds."><figcaption class="hand">armed and watching</figcaption></figure>
-          <p class="card-no">Job 08 · Bay 2</p>
+          <p class="card-no">No. 08 · Phone</p>
           <h3 id="p-spareeye">Spare Eye</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“There’s an old phone in the drawer doing nothing.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“There’s an old phone in the drawer doing nothing.”</span></p>
           <p class="done">Turns a spare Android phone into a home camera that messages you when something moves. No account, no cloud; live view stays on your own Wi-Fi.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>Kotlin</li><li>Android</li></ul>
           <div class="card-foot">
@@ -318,9 +233,9 @@
       <li class="card paper-white" data-bay="pc">
         <article aria-labelledby="p-router">
           <figure class="polaroid"><img src="img/router-doctor.webp" width="720" height="540" loading="lazy" decoding="async" alt="Router Doctor report: Your home network looks healthy, with Internet, Wi-Fi and Router checks marked Good."><figcaption class="hand">a router’s check-up</figcaption></figure>
-          <p class="card-no">Job 09 · Bay 1</p>
+          <p class="card-no">No. 09 · PC</p>
           <h3 id="p-router">Router Doctor</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“The Wi-Fi is acting up again.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“The Wi-Fi is acting up again.”</span></p>
           <p class="done">A plain-English, read-only check-up for your home Wi-Fi and router. One double-click on Windows, nothing to install.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>PowerShell</li></ul>
           <div class="card-foot">
@@ -351,9 +266,9 @@
             </svg>
             <figcaption class="hand">no screenshot yet, so a sketch</figcaption>
           </figure>
-          <p class="card-no">Job 10 · Bay 4</p>
+          <p class="card-no">No. 10 · Data</p>
           <h3 id="p-skypulse">SkyPulse</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“Which flights run late, and what does a delay really cost?”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“Which flights run late, and what does a delay really cost?”</span></p>
           <p class="done">Flight-delay analytics over 620K+ delayed flights, 23 airlines and 358 airports, with a price on every minute of delay. US data is real (2024); Indian flights are simulated from DGCA on-time rates. Rebuilt from my M.Sc. project.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>Python</li><li>Streamlit</li></ul>
           <div class="card-foot">
@@ -379,9 +294,9 @@
             </svg>
             <figcaption class="hand">one search, many sources</figcaption>
           </figure>
-          <p class="card-no">Job 11 · Bay 4</p>
+          <p class="card-no">No. 11 · Data</p>
           <h3 id="p-vignette">Vignette</h3>
-          <p class="complaint"><span class="label">Complaint</span> <span class="hand">“Looking up one domain shouldn’t take ten tabs.”</span></p>
+          <p class="complaint"><span class="label">The itch</span> <span class="hand">“Looking up one domain shouldn’t take ten tabs.”</span></p>
           <p class="done">A PHP research tool for public information: breach, WHOIS, DNS, SSL, username and reputation checks, summed up in a short AI briefing. My own security audit of it fixed 22 issues.</p>
           <p class="sr-only">Built with:</p><ul class="parts"><li>PHP</li><li>MySQL</li></ul>
           <div class="card-foot">
@@ -393,16 +308,16 @@
     </ul>
   </section>
 
-  <!-- UPSTREAM: merged pull requests, as delivery challans -->
+  <!-- UPSTREAM: merged pull requests -->
   <section class="upstream wrap" id="upstream" aria-labelledby="upstream-h">
     <div class="section-head">
-      <h2 id="upstream-h">Sent upstream</h2>
+      <h2 id="upstream-h">Open source</h2>
       <p class="note hand"><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M56 6 C 40 4, 20 10, 10 30"/><path d="M5 20 L 9 31 L 20 26"/></svg>fixes I made for other people’s projects, merged by their maintainers</p>
     </div>
 
     <div class="challans">
       <article class="challan challan-big" aria-labelledby="u-oh">
-        <p class="challan-top"><span>Delivery challan</span><span class="challan-no">No. 1387</span></p>
+        <p class="challan-top"><span>Pull requests</span><span class="challan-no">No. 1387</span></p>
         <div class="challan-body">
           <svg class="figo" viewBox="0 0 360 210" role="img" aria-label="Sketch: an old phone on a car dashboard showing a map with a route, behind the steering wheel.">
             <defs><clipPath id="c-figo"><rect x="3" y="3" width="354" height="204" rx="13"/></clipPath></defs>
@@ -443,7 +358,7 @@
       </article>
 
       <article class="challan" aria-labelledby="u-crm">
-        <p class="challan-top"><span>Delivery challan</span><span class="challan-no">No. 12865</span></p>
+        <p class="challan-top"><span>Pull requests</span><span class="challan-no">No. 12865</span></p>
         <div class="challan-body">
           <div class="challan-title"><h3 id="u-crm">ChurchCRM</h3><span class="stamp stamp-purple" data-thud style="--r:7deg">Merged ×3</span></div>
           <p class="challan-meta">Free church management software · PHP · <span class="star">1k stars</span></p>
@@ -456,7 +371,7 @@
       </article>
 
       <article class="challan" aria-labelledby="u-winget">
-        <p class="challan-top"><span>Delivery challan</span><span class="challan-no">No. 486607</span></p>
+        <p class="challan-top"><span>Pull requests</span><span class="challan-no">No. 486607</span></p>
         <div class="challan-body">
           <div class="challan-title"><h3 id="u-winget">winget-pkgs</h3><span class="stamp stamp-purple" data-thud style="--r:-6deg">Merged ×2</span></div>
           <p class="challan-meta">Microsoft’s package list for Windows · <span class="star">11k stars</span></p>
@@ -468,6 +383,67 @@
       </article>
     </div>
     <p class="upstream-note">Also: 5 security reports sent privately to open-source maintainers, through GitHub security advisories and a bug-bounty programme.</p>
+  </section>
+
+  <!-- WORK: the day job -->
+  <section class="work wrap" id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Day job</h2>
+      <p class="note hand"><svg class="arrow" viewBox="0 0 60 40" aria-hidden="true" focusable="false"><path d="M56 6 C 40 4, 20 10, 10 30"/><path d="M5 20 L 9 31 L 20 26"/></svg>what I do for a living, and a few things I’m proud of</p>
+    </div>
+    <div class="booklet">
+      <div class="booklet-head">
+        <div>
+          <h3>Senior Software Engineer &amp; Team Lead</h3>
+          <p class="booklet-where">A Bangalore software company · Sep 2021 – now</p>
+        </div>
+        <p class="booklet-no">Since<span>2021</span></p>
+      </div>
+      <p class="booklet-intro">One multi-tenant web platform used by hundreds of businesses, on 10 servers I look after. I work on all of it, from the screens to the servers.</p>
+      <ol class="log">
+        <li class="entry" data-reveal>
+          <div><h4>Big upgrade</h4><p>Moved a large client off a codebase 17 months out of date: 330 of 330 database schemas migrated in about 28 minutes, then 311 sites cut over.</p></div>
+          <span class="stamp stamp-green" data-thud style="--r:-8deg">0 errors</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Replica rescue</h4><p>A database replica had fallen 28,664 seconds behind. Found the cause and had it caught up in about 20 seconds.</p></div>
+          <span class="stamp stamp-blue" data-thud style="--r:5deg">20 sec</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>27.2 million rows</h4><p>Refreshed 27.2M price rows across 166 accounts in 49 minutes, set-based instead of row by row, and re-checked: no mismatches.</p></div>
+          <span class="stamp stamp-green" data-thud style="--r:-4deg">0 failures</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Monitoring in a day</h4><p>Health checks every 90 seconds on 10 servers, an off-box watchdog on 8 sites, and a post-mortem after every unplanned reboot.</p></div>
+          <span class="stamp stamp-red" data-thud style="--r:7deg">1 day</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Backups that restore</h4><p>Rewrote backups on 8 servers with verified uploads: 319 of 319 databases on the largest server in under 16 minutes, dumps checked restorable.</p></div>
+          <span class="stamp stamp-blue" data-thud style="--r:-6deg">319/319</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Security sprint</h4><p>An outside-in exposure audit and fixes across 9 servers in 5 days. A critical PHP bug (CVSS 9.2) closed on all 10 servers within 4 days, one server at a time.</p></div>
+          <span class="stamp stamp-red" data-thud style="--r:4deg">4 days</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Faster screens</h4><p>Parts search from 5–10 s to 100–200 ms. A page that made 26 requests now makes 1. A client report from 23 s to 6–7 s.</p></div>
+          <span class="stamp stamp-purple" data-thud style="--r:-7deg">26 → 1</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>GST and e-invoices</h4><p>Own 11 GST reports. Merged 4 old e-invoice programs into one, and after a totals fix re-checked 537 of 537 past invoices: identical.</p></div>
+          <span class="stamp stamp-green" data-thud style="--r:6deg">537/537</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Privacy law, done carefully</h4><p>DPDPA controls for a large client, including a 90-day password reset on 166 live accounts, with dry runs and a scripted rollback.</p></div>
+          <span class="stamp stamp-blue" data-thud style="--r:-5deg">166 live</span>
+        </li>
+        <li class="entry" data-reveal>
+          <div><h4>Tools for the team</h4><p>Brought AI-assisted workflows to the team, including Usage Pacer, a live AI budget dashboard on 7 machines, and server runbooks.</p></div>
+          <span class="stamp stamp-purple" data-thud style="--r:5deg">in use</span>
+        </li>
+      </ol>
+      <p class="also"><strong>Also:</strong> job scheduling, invoicing, inventory, vendor management, WhatsApp, SMS and email messages, Tally ERP export, webhook routing with idempotent orders, a PDF invoice reader, sales returns with GST credit notes, and a short-link service on 101 of 101 sites of one network.</p>
+    </div>
   </section>
 
   <!-- TOOLBOX: skills on a pegboard -->
@@ -599,23 +575,27 @@
     </div>
   </section>
 
-  <!-- CONTACT: a tear-off coupon -->
+  <!-- CONTACT: a postcard -->
   <section class="contact wrap" id="contact" aria-labelledby="contact-h">
-    <div class="coupon">
-      <div class="coupon-main">
-        <p class="coupon-kicker">Free service coupon</p>
-        <h2 id="contact-h">Something need fixing?</h2>
-        <p>Or just want to say hello. I read every message and I reply.</p>
-        <div class="coupon-actions">
+    <div class="postcard">
+      <div class="pc-msg">
+        <p class="pc-dear hand">Dear you,</p>
+        <h2 id="contact-h">Say hello</h2>
+        <p>Something you want built or fixed, a question about one of my tools, or just hello: I read every message and I reply.</p>
+        <div class="pc-actions">
           <a class="btn btn-ink mail" href="#contact" data-u="markalexander388" data-d="gmail.com">Email me</a>
           <a class="btn btn-plain ext" href="https://www.linkedin.com/in/markisidore">LinkedIn</a>
           <a class="btn btn-plain ext" href="https://github.com/mark-alexander-hub">GitHub</a>
         </div>
-        <p class="coupon-small"><span class="mail-text">markalexander388 [at] gmail [dot] com</span> · Want my résumé? Email me and I’ll send the latest one.</p>
+        <p class="pc-small"><span class="mail-text">markalexander388 [at] gmail [dot] com</span> · Want my résumé? Email me and I’ll send the latest one.</p>
+        <p class="pc-sign hand" aria-hidden="true">Mark</p>
       </div>
-      <div class="coupon-stub" aria-hidden="true">
-        <svg class="scissors" viewBox="0 0 24 24" focusable="false"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 L 20 18 M8.1 15.9 L 20 6"/></svg>
-        <span>Valid</span><strong>Any day</strong><span>No. 0001</span>
+      <div class="pc-side" aria-hidden="true">
+        <span class="pc-stamp"><svg viewBox="0 0 56 56" focusable="false"><circle cx="28" cy="28" r="24.5" fill="#f2b134" stroke="#24211c" stroke-width="3"/><path d="M15.5 34 V14.5 L28 27 L40.5 14.5 V34" fill="none" stroke="#24211c" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 40.2 H36.5" stroke="#24211c" stroke-width="3.6" stroke-linecap="round"/><path d="M35.5 36 a4.6 4.6 0 1 1 0 8.4 l1.4 -2.6 h2.4 v-3.2 h-2.4 z" fill="#24211c"/></svg><span>India · ₹5</span></span>
+        <span class="pc-postmark">Bengaluru</span>
+        <span class="pc-line hand">To: whoever is reading this</span>
+        <span class="pc-line hand">From: Mark, Bangalore</span>
+        <span class="pc-line"></span>
       </div>
     </div>
   </section>
@@ -623,9 +603,15 @@
 
 <footer class="foot">
   <div class="foot-in wrap">
-    <button class="horn" type="button" aria-label="Horn OK Please: plays a short honk">
-      <span class="horn-word">Horn</span> <span class="horn-ok">OK</span> <span class="horn-please">Please</span>
-    </button>
+    <a class="foot-logo" href="#top" aria-label="Mark Alexander, back to the top"><svg class="logo-svg" viewBox="0 0 178 56" aria-hidden="true" focusable="false">
+        <circle class="logo-badge" cx="28" cy="28" r="24.5" fill="#f2b134" stroke="#24211c" stroke-width="3"/>
+        <circle cx="28" cy="28" r="20" fill="none" stroke="#24211c" stroke-width="1.1" stroke-dasharray="2.2 2.6"/>
+        <path d="M15.5 34 V14.5 L28 27 L40.5 14.5 V34" fill="none" stroke="#24211c" stroke-width="5.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M17 40.2 H36.5" stroke="#24211c" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M35.5 36 a4.6 4.6 0 1 1 0 8.4 l1.4 -2.6 h2.4 v-3.2 h-2.4 z" fill="#24211c"/>
+        <text x="62" y="27" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="900" font-size="25" letter-spacing=".5" fill="currentColor">MARK</text>
+        <text x="62" y="46" font-family="Sofia Sans Extra Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="15.5" letter-spacing="2.4" fill="currentColor">ALEXANDER</text>
+      </svg></a>
     <div class="foot-text">
       <p>Made in Bangalore. No cookies, no trackers.</p>
       <p>© <span class="year">2026</span> Mark Isidore Nicholas Alexander · <a href="https://github.com/mark-alexander-hub">@mark-alexander-hub</a></p>

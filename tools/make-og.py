@@ -5,7 +5,7 @@ Run from the portfolio folder while the preview server runs:
     node tools/serve.mjs          (in another terminal, port 8731)
     python tools/make-og.py
 
-The share picture reuses the hero text and the job card from index.html,
+The share picture reuses the hero text and the stickers from index.html,
 so it stays in step with the page when the page changes.
 """
 import json
@@ -30,8 +30,7 @@ def between(text, start, end):
 page = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 hero_text = between(page, '<p class="hello hand">', '<p class="lede">')
 hero_text = hero_text.replace(' id="name"', '')
-card = between(page, '<div class="clipboard" data-reveal>', '\n  </section>')
-card = card.replace(' data-reveal', '').rstrip()
+card = between(page, '<ul class="stickers"', '</ul>') + '</ul>'
 
 og = f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -42,24 +41,22 @@ og = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="../css/site.css">
 <style>
   html, body {{ width: 1200px; height: 630px; overflow: hidden; }}
-  .og {{ display: grid; grid-template-columns: 650px 1fr; align-items: center; width: 1200px; height: 612px; padding-left: 74px; }}
+  .og {{ display: grid; grid-template-columns: 640px 1fr; gap: 20px; align-items: center; width: 1200px; height: 630px; padding: 0 40px 0 70px; }}
   .og .hello {{ font-size: 31px; margin-bottom: 10px; }}
-  .og .name {{ font-size: 136px; }}
-  .og .tagline {{ font-size: 44px; margin-top: 28px; }}
-  .og .who {{ margin: 34px 0 0; font: 700 22px/1.3 var(--f-cond); letter-spacing: .12em; text-transform: uppercase; color: var(--text-soft); }}
-  .og .clipboard {{ justify-self: start; margin: 0 0 0 -6px; transform: rotate(3deg) scale(.78); transform-origin: 40% 50%; }}
-  .og-stripe {{ position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, #1c1d20 18px 36px); }}
+  .og .name {{ font-size: 128px; }}
+  .og .tagline {{ font-size: 38px; margin-top: 26px; }}
+  .og .who {{ margin: 34px 0 0; font: 700 22px/1.3 var(--f-cond); letter-spacing: .12em; text-transform: uppercase; color: #d6ebe6; }}
+  .og .stickers {{ gap: 22px 22px; }}
 </style>
 </head>
-<body>
+<body class="hero">
 <div class="og">
   <div>
       {hero_text.strip()}
-      <p class="who">Full-stack engineer &amp; DevOps · Bangalore</p>
+      <p class="who">Software engineer · Bangalore</p>
   </div>
   {card}
 </div>
-<div class="og-stripe"></div>
 </body>
 </html>
 """
@@ -67,7 +64,7 @@ open(os.path.join(TOOLS, 'og.html'), 'w', encoding='utf-8', newline='\n').write(
 
 icon = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>icon</title><link rel="icon" href="data:,">
-<style>html, body { margin: 0; height: 100%; background: transparent; } body.cream { background: #efe6d4; }
+<style>html, body { margin: 0; height: 100%; background: transparent; } body.cream { background: #fbf7ee; }
 img { display: block; width: 100vw; height: 100vh; }</style></head>
 <body><img src="../favicon.svg" alt="">
 <script>if (location.search.indexOf('cream') !== -1) document.body.className = 'cream';</script>

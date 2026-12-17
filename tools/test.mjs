@@ -135,19 +135,22 @@ const badImgs = imgs.filter((i) => !i.ok).map((i) => i.src);
 ok(`all ${imgs.length} images load`, badImgs.length === 0, badImgs.join(', '));
 ok('every image has alt text', imgs.every((i) => i.alt && i.alt.trim().length > 3));
 const fonts = await js(`[...new Set([...document.fonts].filter(f => f.status === 'loaded').map(f => f.family.replace(/"/g, '')))]`);
-for (const fam of ['Sofia Sans', 'Sofia Sans Extra Condensed', 'Kalam', 'Baloo Tamma 2', 'Shrikhand']) ok(`font loads: ${fam}`, fonts.includes(fam), fonts.includes(fam) ? '' : `loaded: ${fonts.join(', ')}`);
+for (const fam of ['Sofia Sans', 'Sofia Sans Extra Condensed', 'Kalam', 'Baloo Tamma 2']) ok(`font loads: ${fam}`, fonts.includes(fam), fonts.includes(fam) ? '' : `loaded: ${fonts.join(', ')}`);
 const h1 = await js(`document.querySelectorAll('h1').length`);
 ok('exactly one h1', h1 === 1, String(h1));
 const ext = await js(`[...document.querySelectorAll('a[href^="http"]')].filter(a => !(a.relList.contains('noopener') || a.target !== '_blank')).length`);
 ok('external links opening new tabs use noopener', ext === 0, String(ext));
 takeErrors();
 
-// ---------- 3. odometer ----------
-await js(`(document.querySelector('.odo').scrollIntoView({ block: 'center', behavior: 'instant' }), true)`);
-await pause(2600);
-const odo = await js(`[...document.querySelectorAll('.odo-num')].map(n => ({ sr: n.querySelector('.sr-only')?.textContent, wheels: n.querySelectorAll('.wheel').length, set: [...n.querySelectorAll('.strip')].every(s => s.style.getPropertyValue('--to') !== '') }))`);
-ok('odometer: numbers kept as text for screen readers', odo.map((o) => o.sr).join(' ') === '300+ 10 27.2M 8', odo.map((o) => o.sr).join(' '));
-ok('odometer: wheels built and rolled', odo.every((o) => o.wheels > 0 && o.set), JSON.stringify(odo.map((o) => o.wheels)));
+// ---------- 3. hero stickers and the pencil line ----------
+await js(`(window.scrollTo({ top: 0, behavior: 'instant' }), true)`);
+await pause(2400);
+const st3 = await js(`[...document.querySelectorAll('.sticker')].map(x => ({ o: Number(getComputedStyle(x).opacity), t: x.textContent.trim().slice(0, 12) }))`);
+ok('hero: all 6 stickers are on the wall', st3.length === 6 && st3.every((x) => x.o > 0.9), JSON.stringify(st3));
+await js(`(window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) / 2, behavior: 'instant' }), true)`);
+await pause(1200);
+const pen = await js(`({ p: Number(getComputedStyle(document.documentElement).getPropertyValue('--p')), pencil: !!document.querySelector('.topbar .trip-pencil') })`);
+ok('pencil line follows the scroll', pen.pencil && pen.p > 0.35 && pen.p < 0.65, JSON.stringify(pen));
 
 // ---------- 4. bay filters ----------
 const bays = await js(`[...document.querySelectorAll('.bay')].map(b => ({ bay: b.dataset.bay, count: Number(b.querySelector('.count').textContent) }))`);
@@ -159,7 +162,7 @@ for (const b of [...bays.slice(1), bays[0]]) {
 }
 ok('filter total is 11 jobs', bays[0].count === 11 && bays.slice(1).reduce((n, b) => n + b.count, 0) >= 11);
 
-// ---------- 5. copy button, mail, horn ----------
+// ---------- 5. copy button and mail ----------
 await click('.copy');
 await pause(200);
 const copied = await js(`(() => { const b = document.querySelector('.copy'); return { cls: b.classList.contains('copied'), msg: b.getAttribute('data-msg'), live: document.getElementById('announce').textContent }; })()`);
@@ -171,11 +174,6 @@ else ok('copy button: clipboard holds the winget command', clip === 'winget inst
 const mail = await js(`({ href: document.querySelector('.mail').getAttribute('href'), text: document.querySelector('.mail-text').textContent })`);
 ok('email button: mailto filled in', mail.href === 'mailto:markalexander388@gmail.com', mail.href);
 ok('email text: shown in full', mail.text === 'markalexander388@gmail.com', mail.text);
-await js(`(() => { window.__ac = 0; const AC = window.AudioContext; window.AudioContext = function (...a) { window.__ac += 1; return new AC(...a); }; return true; })()`);
-await click('.horn');
-await pause(700);
-const horn = await js(`({ made: window.__ac, wiggle: document.querySelector('.horn').classList.contains('honk') })`);
-ok('horn: makes its sound and wiggles', horn.made === 1 && horn.wiggle, JSON.stringify(horn));
 let errs = takeErrors();
 ok('buttons: no page errors', errs.length === 0, errs.join(' | '));
 
@@ -205,12 +203,13 @@ await pause(300);
 const rm = await js(`(() => {
   const all = [...document.querySelectorAll('[data-reveal]')];
   const stamps = [...document.querySelectorAll('.stamp[data-thud]')];
-  const w = document.querySelector('.jobcard .w');
   return { revealed: all.filter(e => e.classList.contains('in')).length, total: all.length,
     stampsVisible: stamps.filter(s => Number(getComputedStyle(s).opacity) > 0.8).length, stamps: stamps.length,
-    hand: getComputedStyle(w).clipPath, smooth: getComputedStyle(document.documentElement).scrollBehavior };
+    stickers: [...document.querySelectorAll('.sticker')].filter(s => Number(getComputedStyle(s).opacity) > 0.9).length,
+    glide: document.querySelectorAll('[data-glide]').length, letters: document.querySelectorAll('.name .ch').length,
+    smooth: getComputedStyle(document.documentElement).scrollBehavior };
 })()`);
-ok('reduced motion: everything shown at once', rm.revealed === rm.total && rm.stampsVisible === rm.stamps && rm.hand === 'none', JSON.stringify(rm));
+ok('reduced motion: everything shown at once, nothing moves', rm.revealed === rm.total && rm.stampsVisible === rm.stamps && rm.stickers === 6 && rm.glide === 0 && rm.letters === 0, JSON.stringify(rm));
 ok('reduced motion: no smooth scrolling', rm.smooth === 'auto', rm.smooth);
 
 // ---------- 8. without JavaScript ----------
@@ -222,11 +221,11 @@ const nojs = await js(`(() => {
   return { cls: document.documentElement.className, mail: document.querySelector('.mail-text').textContent,
     cards: [...document.querySelectorAll('.board .card')].filter(c => c.offsetParent !== null).length,
     stamps: stamps.filter(s => Number(getComputedStyle(s).opacity) > 0.8).length, total: stamps.length,
-    hand: getComputedStyle(document.querySelector('.jobcard .w')).clipPath,
-    odo: [...document.querySelectorAll('.odo-num')].map(n => n.textContent.trim()).join(' ') };
+    stickers: [...document.querySelectorAll('.sticker')].filter(s => Number(getComputedStyle(s).opacity) > 0.9).length,
+    name: document.querySelector('.name').textContent.replace(/\\s+/g, ' ').trim() };
 })()`);
 await send('Emulation.setScriptExecutionDisabled', { value: false });
-ok('no JavaScript: page still complete', nojs.cards === 11 && nojs.stamps === nojs.total && nojs.hand === 'none' && nojs.odo === '300+ 10 27.2M 8', JSON.stringify(nojs));
+ok('no JavaScript: page still complete', nojs.cards === 11 && nojs.stamps === nojs.total && nojs.stickers === 6 && nojs.name === 'Mark Alexander', JSON.stringify(nojs));
 ok('no JavaScript: email still readable', nojs.mail.includes('[at]'), nojs.mail);
 takeErrors();
 
