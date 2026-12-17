@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-tools",
+  "private": true,
+  "description": "Checks for the portfolio site: node tools/test.mjs",
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "html-validate": "^9.0.0"
+  }
+}

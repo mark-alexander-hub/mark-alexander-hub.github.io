@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong bay · Mark Alexander</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efe6d4">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var d = document.documentElement, t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  .lost { display: grid; place-items: center; min-height: 100vh; padding: 40px var(--gut); text-align: center; }
+  .lost .jobcard { max-width: 460px; margin: 0 auto 30px; text-align: left; transform: rotate(-2deg); box-shadow: var(--shadow-lift); }
+  .lost h1 { margin: 0; font: 900 clamp(90px, 20vw, 170px)/.85 var(--f-cond); }
+  .lost-note { margin: 8px 0 26px; font-size: 26px; color: var(--pen-wall); text-wrap: balance; }
+</style>
+</head>
+<body>
+<main class="lost">
+  <div>
+    <h1>404</h1>
+    <p class="lost-note hand">Wrong bay. Nothing parked here.</p>
+    <div class="jobcard">
+      <dl class="jc-rows">
+        <div><dt>Complaint</dt><dd class="hand">“The page I wanted isn’t here.”</dd></div>
+        <div><dt>Work done</dt><dd class="hand">checked every bay, found an empty one</dd></div>
+        <div class="jc-status"><dt>Status</dt><dd><span class="stamp stamp-blue" style="--r:-6deg">Not found</span></dd></div>
+      </dl>
+    </div>
+    <a class="btn btn-yellow" href="/">Back to the workshop</a>
+  </div>
+</main>
+</body>
+</html>

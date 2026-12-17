@@ -1,0 +1,12 @@
+# screenshots, option sketches and review sheets
+review/
+# raw screenshots the picture builders start from
+tools/sources/
+# test tools (npm install in tools/)
+tools/node_modules/
+# editors and OS
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
