@@ -225,7 +225,7 @@ const nojs = await js(`(() => {
     name: document.querySelector('.name').textContent.replace(/\\s+/g, ' ').trim() };
 })()`);
 await send('Emulation.setScriptExecutionDisabled', { value: false });
-ok('no JavaScript: page still complete', nojs.cards === 11 && nojs.stamps === nojs.total && nojs.stickers === 6 && nojs.name === 'Mark Alexander', JSON.stringify(nojs));
+ok('no JavaScript: page still complete', nojs.cards === 11 && nojs.stamps === nojs.total && nojs.stickers === 6 && nojs.name === 'Mark Isidore Nicholas Alexander', JSON.stringify(nojs));
 ok('no JavaScript: email still readable', nojs.mail.includes('[at]'), nojs.mail);
 takeErrors();
 

@@ -494,3 +494,7 @@ main { overflow-x: clip; }
   .hero, .upstream, .toolbox, .about { --text: #24211c; background: none; border-image: none; }
   .hero .name { text-shadow: none; }
 }
+
+/* the full name: middle names on their own smaller line */
+.name .mid { margin: .14em 0 .1em; font-size: .4em; letter-spacing: .06em; }
+.hero .name .mid { color: #ffe08a; text-shadow: .06em .06em 0 rgba(0, 0, 0, .25); }
