@@ -6,7 +6,7 @@ A one-page personal site. It opens on a painted wall covered in stickers about m
 
 Plain HTML, CSS and a little JavaScript. No framework, no build step, no cookies, no trackers, nothing loaded from other sites.
 
-Live at https://mark-alexander-hub.github.io/
+Live at https://mark-alexander.pages.dev/ (Cloudflare) and https://mark-alexander-hub.github.io/ (GitHub Pages).
 
 ## Quick start
 
@@ -45,7 +45,17 @@ Motion: a pencil draws a line under the top bar as you scroll, the name drops in
 
 ## Publishing
 
-The site is a GitHub Pages user site: the repository `mark-alexander-hub/mark-alexander-hub.github.io`, branch `main`, folder `/`. Pushing to `main` publishes it a minute later. If it ever moves, change the `og:image` address near the top of `index.html`: it has to be a full web address for link previews to show the picture.
+The site is a GitHub Pages user site: the repository `mark-alexander-hub/mark-alexander-hub.github.io`, branch `main`, folder `/`. Pushing to `main` publishes it a minute later.
+
+It is also on Cloudflare Pages, project `mark-alexander` (personal Cloudflare account). Cloudflare does not watch the repository, so after a push upload the site files by hand. Copy only the site into an empty folder, never the whole repository (that would publish `tools/`):
+
+```
+mkdir ../pf-dist
+cp -r index.html 404.html favicon.svg favicon.ico apple-touch-icon.png css js img fonts ../pf-dist/
+npx wrangler pages deploy ../pf-dist --project-name mark-alexander --branch main
+```
+
+Then check it: `TEST_BASE=https://mark-alexander.pages.dev/ node tools/test.mjs`. If it ever moves, change the `og:image` address near the top of `index.html`: it has to be a full web address for link previews to show the picture.
 
 Ignored by git: `review/` (screenshots and design options), `tools/sources/` and `tools/node_modules/`.
 
