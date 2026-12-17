@@ -1,6 +1,7 @@
 // Full check of the portfolio in headless Edge.
 //   cd tools && npm install      (once: axe-core + html-validate)
 //   node tools/test.mjs          (add --offline to skip the external link check)
+//   TEST_BASE=https://mark-alexander-hub.github.io/ node tools/test.mjs   (check the live site instead)
 // Starts its own local server, prints one PASS/FAIL line per check, exits 1 if anything failed.
 // Silent: Edge runs headless with its audio muted.
 import { spawn, spawnSync } from 'node:child_process';
@@ -13,7 +14,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const SITE_PORT = Number(process.env.TEST_SITE_PORT || 8741);
 const CDP_PORT = Number(process.env.TEST_CDP_PORT || 9581);
-const BASE = `http://127.0.0.1:${SITE_PORT}/`;
+const BASE = process.env.TEST_BASE || `http://127.0.0.1:${SITE_PORT}/`;
 const OFFLINE = process.argv.includes('--offline');
 const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,13 +29,13 @@ const ok = (name, good, detail = '') => {
 const note = (msg) => { notes.push(msg); console.log(`NOTE  ${msg}`); };
 
 // ---------- local server + Edge ----------
-const server = spawn(process.execPath, [join(here, 'serve.mjs'), String(SITE_PORT)], { stdio: 'ignore' });
+const server = process.env.TEST_BASE ? null : spawn(process.execPath, [join(here, 'serve.mjs'), String(SITE_PORT)], { stdio: 'ignore' });
 const profile = mkdtempSync(join(tmpdir(), 'pf-test-'));
 const edge = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--no-first-run',
   `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const cleanup = async () => {
   try { edge.kill(); } catch {}
-  try { server.kill(); } catch {}
+  try { server?.kill(); } catch {}
   await pause(600);
   try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
 };
