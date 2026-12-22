@@ -152,6 +152,59 @@ await pause(1200);
 const pen = await js(`({ p: Number(getComputedStyle(document.documentElement).getPropertyValue('--p')), pencil: !!document.querySelector('.topbar .trip-pencil') })`);
 ok('pencil line follows the scroll', pen.pencil && pen.p > 0.35 && pen.p < 0.65, JSON.stringify(pen));
 
+// ---------- 3b. peeling the stickers (real mouse and touch input) ----------
+const stickerAt = (i) => js(`(() => { const s = document.querySelectorAll('.sticker')[${i}], r = s.querySelector('.st-face').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, folded: getComputedStyle(s.querySelector('.st-back')).visibility === 'visible', glue: s.classList.contains('away'), tidy: !document.querySelector('.tidy').hidden }; })()`);
+async function pull(i, dx, dy, { touch = false, look = false } = {}) {
+  const from = await stickerAt(i);
+  const send1 = (kind, x, y) => (touch
+    ? send('Input.dispatchTouchEvent', { type: { down: 'touchStart', move: 'touchMove', up: 'touchEnd' }[kind], touchPoints: kind === 'up' ? [] : [{ x, y }] })
+    : send('Input.dispatchMouseEvent', { type: { down: 'mousePressed', move: 'mouseMoved', up: 'mouseReleased' }[kind], x, y, button: 'left', buttons: kind === 'up' ? 0 : 1, clickCount: 1 }));
+  await send1('down', from.x, from.y);
+  for (let k = 1; k <= 10; k++) { await send1('move', from.x + dx * k / 10, from.y + dy * k / 10); await pause(16); }
+  await pause(250);
+  const during = look ? await stickerAt(i) : null;
+  await send1('up', from.x + dx, from.y + dy);
+  await pause(900);
+  const to = await stickerAt(i);
+  return { dx: Math.round(to.x - from.x), dy: Math.round(to.y - from.y), folded: during?.folded, glue: to.glue, tidy: to.tidy };
+}
+const near = (a, b, by = 14) => Math.abs(a - b) <= by;   // the stickers drift a little with the pointer
+await load({ width: 1440 });
+await pause(3200);
+let pl = await pull(2, -40, -6, { look: true });
+ok('stickers: a short pull folds one, letting go sticks it back', pl.folded && near(pl.dx, 0) && near(pl.dy, 0) && !pl.glue && !pl.tidy, JSON.stringify(pl));
+pl = await pull(4, -300, -30);
+ok('stickers: a long pull moves one and leaves a glue mark', near(pl.dx, -300) && near(pl.dy, -30) && pl.glue && pl.tidy, JSON.stringify(pl));
+pl = await pull(0, 3000, -3000);
+const inside = await js(`(() => { const h = document.querySelector('.hero').getBoundingClientRect(), r = document.querySelector('.sticker .st-face').getBoundingClientRect(); return r.left >= h.left && r.right <= h.right && r.top >= h.top - 1 && r.bottom <= h.bottom; })()`);
+ok('stickers: cannot be dragged off the wall', inside, JSON.stringify(pl));
+await click('.tidy');
+await pause(1200);
+const tidied = await js(`({ away: document.querySelectorAll('.sticker.away').length, hidden: document.querySelector('.tidy').hidden })`);
+ok('stickers: "put them back" sends them home and hides itself', tidied.away === 0 && tidied.hidden, JSON.stringify(tidied));
+await load({ width: 1440, reduced: true });
+await pause(400);
+pl = await pull(4, -300, -30, { look: true });
+ok('stickers: with reduced motion they move without folding', near(pl.dx, -300, 2) && near(pl.dy, -30, 2) && !pl.folded, JSON.stringify(pl));
+await send('Emulation.setTouchEmulationEnabled', { enabled: true });
+await load({ width: 390, height: 844 });
+await js(`(document.querySelectorAll('.sticker')[2].scrollIntoView({ block: 'center', behavior: 'instant' }), true)`);
+await pause(3200);
+pl = await pull(2, 100, 0, { touch: true, look: true });
+ok('stickers (phone): a sideways finger moves one', Math.abs(pl.dx) > 30 && pl.glue, JSON.stringify(pl));
+const y0 = await js('scrollY');
+const spot = await stickerAt(1);
+await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: spot.x, y: spot.y }] });
+for (let k = 1; k <= 12; k++) { await send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: spot.x, y: spot.y - k * 15 }] }); await pause(16); }
+await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+await pause(500);
+const y1 = await js('scrollY');
+ok('stickers (phone): swiping up on one still scrolls the page', y1 - y0 > 100 && !(await stickerAt(1)).glue, `scrolled ${Math.round(y1 - y0)}px`);
+await send('Emulation.setTouchEmulationEnabled', { enabled: false });
+const peelErrs = takeErrors();
+ok('stickers: no page errors', peelErrs.length === 0, peelErrs.join(' | '));
+await load({ width: 1440 });
+
 // ---------- 4. bay filters ----------
 const bays = await js(`[...document.querySelectorAll('.bay')].map(b => ({ bay: b.dataset.bay, count: Number(b.querySelector('.count').textContent) }))`);
 for (const b of [...bays.slice(1), bays[0]]) {

@@ -29,7 +29,7 @@ Live at https://mark-alexander.pages.dev/ (Cloudflare) and https://mark-alexande
 | Off the clock | About me, sticky notes, degrees and certificates |
 | Say hello | A postcard: email, LinkedIn, GitHub |
 
-Motion: a pencil draws a line under the top bar as you scroll, the name drops in letter by letter, the stickers slap on and drift with the mouse, cards glide in, filters slide the cards into place, tags swing, tape strips run, doodles turn, and night mode spreads out from the switch. With "reduce motion" switched on in the system, none of it moves.
+Motion: a pencil draws a line under the top bar as you scroll, the name drops in letter by letter, the stickers slap on and drift with the mouse, you can peel one off and stick it somewhere else, cards glide in, filters slide the cards into place, tags swing, tape strips run, doodles turn, and night mode spreads out from the switch. With "reduce motion" switched on in the system, none of it moves by itself.
 
 ## How to change things
 
@@ -72,7 +72,7 @@ Ignored by git: `review/` (screenshots and design options), `tools/sources/` and
 
 - layout at 320, 360, 390, 414, 768, 1024, 1280, 1440 and 1920 px: nothing sticks out sideways, every stamp lands, no errors;
 - links inside the page, unique ids, one `h1`, all pictures load with alt text, all four fonts load;
-- the stickers, the pencil line, every filter and its count, the copy button and the email link;
+- the stickers (peeling, sticking back, staying on the wall, "put them back", touch and scrolling on a phone), the pencil line, every filter and its count, the copy button and the email link;
 - the night-mode switch: follows the system, saves a choice, survives a reload, follows the system live while nothing is saved;
 - reduced motion (everything shown at once, nothing moves) and no JavaScript (page still complete);
 - the 404 page in light and dark;
@@ -91,6 +91,7 @@ index.html            the page
 404.html              "page not found"
 css/site.css          all styles, day and night
 js/site.js            switch, stamps, filters, copy, email, then the motion and paint layer
+js/stickers.js        peeling the stickers off the wall and sticking them somewhere else
 img/                  project pictures (WebP) and the share picture
 fonts/                self-hosted fonts and their licences
 favicon.svg, favicon.ico, apple-touch-icon.png

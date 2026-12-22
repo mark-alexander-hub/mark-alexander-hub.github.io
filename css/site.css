@@ -380,6 +380,21 @@ main { overflow-x: clip; }
 .st-green { --st: #bfe3b4; }
 .stickers li:nth-child(2) { margin-top: -30px; }
 .stickers li:nth-child(5) { margin-top: 20px; }
+/* js/stickers.js adds .peels and splits each sticker into a front (.st-face) and a folded back (.st-back) */
+.peels .sticker { position: relative; display: block; width: auto; height: auto; padding: 0; background: none; box-shadow: none; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.peels .held { cursor: grabbing; }
+.st-body { position: relative; }
+.st-face { padding: 14px 18px 11px; background: var(--st, #fffaf0); border-radius: 14px; box-shadow: 0 0 0 6px #fffaf0, 0 16px 20px -8px rgba(0, 0, 0, .45); transition: box-shadow .2s; }
+.st-round .st-face { display: grid; place-content: center; width: 146px; height: 146px; padding: 12px; border-radius: 50%; }
+.up .st-face { box-shadow: 0 0 0 6px #fffaf0, 0 34px 30px -10px rgba(0, 0, 0, .42); }
+.st-lift { position: absolute; inset: -6px; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .38)); }
+.st-back { position: absolute; inset: 0; border-radius: 20px; transform-origin: 0 0; visibility: hidden; }
+.peels .sticker::before { content: ""; position: absolute; inset: -6px; background: rgba(255, 255, 255, .06); border: 2px dashed rgba(255, 255, 255, .3); border-radius: 20px; opacity: 0; transition: opacity .3s; }
+.st-round .st-back, .peels .st-round::before { border-radius: 50%; }
+.peels .away::before { opacity: 1; }
+.hero-in { position: relative; }
+.tidy { position: absolute; right: 24px; bottom: -48px; padding: 6px 10px; color: #ffe08a; background: none; border: 0; font: 400 20px/1.2 var(--f-hand); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tidy[hidden] { display: none; }
 
 /* ---------- paper sections: a highlighter under the title ---------- */
 .projects .section-head h2, .work .section-head h2 { width: fit-content; background: linear-gradient(transparent 60%, var(--hl) 60% 90%, transparent 90%); }
