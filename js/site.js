@@ -194,7 +194,7 @@
     tapes.push({ track: t.firstChild, x: 0, dir: extra ? 1 : -1 });
   }
   tape('.projects', ['Made at home', 'Fixed, with a way back', 'Old phones, new jobs', 'Plain words, no account', 'Built in Bangalore', 'Checked, not hoped']);
-  tape('.toolbox', ['Backups that restore', '8 pull requests merged', 'Four languages', 'Small, careful tools', 'Say hello'], 'tape-2');
+  tape('.toolbox', ['Backups that restore', '11 pull requests merged', 'Four languages', 'Small, careful tools', 'Say hello'], 'tape-2');
 
   // ---- sketchbook doodles in the margins (pen lines, not pictures)
   var D = {

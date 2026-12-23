@@ -199,11 +199,12 @@ a.ext::after { content: ""; display: inline-block; width: .62em; height: .62em; 
 .sk-text { fill: var(--red); font: 700 26px var(--f-hand); }
 
 /* ---------- upstream: delivery challans ---------- */
-.challans { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 30px; align-items: start; }
+.challans { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 30px; align-items: start; }
 .challan { position: relative; background: var(--paper-yellow); color: var(--ink); border-radius: 3px; box-shadow: var(--shadow); }
-.challan-big { grid-row: span 2; transform: rotate(-.5deg); }
+.challan-big { grid-row: span 3; transform: rotate(-.5deg); }
 .challan:nth-child(2) { background: var(--paper-pink); transform: rotate(.8deg); }
-.challan:nth-child(3) { background: var(--paper-blue); transform: rotate(-.6deg); }
+.challan:nth-child(3) { background: var(--paper-yellow); transform: rotate(-.6deg); }
+.challan:nth-child(4) { background: var(--paper-blue); transform: rotate(.5deg); }
 .challan-top { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 18px 10px; color: #23407e; font: 900 17px/1 var(--f-cond); letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px solid rgba(35, 64, 126, .45); }
 .challan-no { color: var(--red-text); }
 .challan-body { padding: 18px 20px 22px; }

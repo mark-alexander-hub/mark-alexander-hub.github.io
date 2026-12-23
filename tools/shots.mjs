@@ -11,14 +11,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const jobs = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const EDGE = process.env.EDGE_PATH || (process.platform === 'darwin'
+  ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  : 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe');
 const PORT = Number(process.env.SHOTS_PORT || 9571);
 const profile = mkdtempSync(join(tmpdir(), 'pf-shots-'));
 const edge = spawn(EDGE, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
   `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 let target;
-for (let i = 0; i < 60 && !target; i++) {
+for (let i = 0; i < 200 && !target; i++) {
   await pause(200);
   try { target = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find((t) => t.type === 'page'); } catch {}
 }

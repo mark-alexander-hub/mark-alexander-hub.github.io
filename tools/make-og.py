@@ -41,12 +41,13 @@ og = f"""<!DOCTYPE html>
 <link rel="stylesheet" href="../css/site.css">
 <style>
   html, body {{ width: 1200px; height: 630px; overflow: hidden; }}
+  body.hero {{ padding: 0; }}
   .og {{ display: grid; grid-template-columns: 640px 1fr; gap: 20px; align-items: center; width: 1200px; height: 630px; padding: 0 40px 0 70px; }}
   .og .hello {{ font-size: 31px; margin-bottom: 10px; }}
-  .og .name {{ font-size: 128px; }}
+  .og .name {{ font-size: 118px; }}
   .og .tagline {{ font-size: 38px; margin-top: 26px; }}
   .og .who {{ margin: 34px 0 0; font: 700 22px/1.3 var(--f-cond); letter-spacing: .12em; text-transform: uppercase; color: #d6ebe6; }}
-  .og .stickers {{ gap: 22px 22px; }}
+  .og .stickers {{ gap: 14px 20px; }}
 </style>
 </head>
 <body class="hero">

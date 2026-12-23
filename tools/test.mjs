@@ -16,7 +16,9 @@ const SITE_PORT = Number(process.env.TEST_SITE_PORT || 8741);
 const CDP_PORT = Number(process.env.TEST_CDP_PORT || 9581);
 const BASE = process.env.TEST_BASE || `http://127.0.0.1:${SITE_PORT}/`;
 const OFFLINE = process.argv.includes('--offline');
-const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const EDGE = process.env.EDGE_PATH || (process.platform === 'darwin'
+  ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  : 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe');
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let passed = 0;
@@ -42,7 +44,7 @@ const cleanup = async () => {
 
 for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await pause(100); }
 let target;
-for (let i = 0; i < 60 && !target; i++) {
+for (let i = 0; i < 200 && !target; i++) {
   await pause(200);
   try { target = (await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/list`)).json()).find((t) => t.type === 'page'); } catch {}
 }

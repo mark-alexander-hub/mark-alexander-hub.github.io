@@ -23,7 +23,7 @@ Live at https://mark-alexander.pages.dev/ (Cloudflare) and https://mark-alexande
 |---|---|
 | Hello (top) | Name, one line about me, six stickers (WinVitals, open source, old phones, languages, home server, Bangalore) |
 | Things I made | 11 home projects as cards with photos; the buttons filter them (PC, phones, web, data) |
-| Open source | Merged pull requests to Open Headunit, ChurchCRM and winget-pkgs |
+| Open source | Merged pull requests to Open Headunit, ChurchCRM, FreshRSS and winget-pkgs |
 | Day job | What I do for a living, as ten stamped entries; the employer is not named |
 | The toolbox | Skills, as tags hanging on a pegboard |
 | Off the clock | About me, sticky notes, degrees and certificates |
