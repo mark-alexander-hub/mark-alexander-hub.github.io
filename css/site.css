@@ -361,7 +361,7 @@ main { overflow-x: clip; }
 /* ---------- hero: a painted wall with stickers ---------- */
 .hero { --text: #fbf3e2; --text-soft: #d6ebe6; --pen-wall: #ffe08a; position: relative; z-index: 1; color: var(--text); background: #1d6964; padding-block: clamp(40px, 6vw, 84px) clamp(70px, 8vw, 110px); }
 [data-theme="dark"] .hero { background: #113f3c; }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 36px; background: inherit; -webkit-mask: var(--drips) 0 0 / 600px 100% repeat-x; mask: var(--drips) 0 0 / 600px 100% repeat-x; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 36px; background: inherit; -webkit-mask: var(--drips) 0 0 / 300px 100% repeat-x; mask: var(--drips) 0 0 / 300px 100% repeat-x; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .hero .name { color: var(--text); text-shadow: .045em .045em 0 #f2b134, .08em .08em 0 rgba(0, 0, 0, .2); }
 .hero .name span::before { display: none; }
@@ -408,7 +408,7 @@ main { overflow-x: clip; }
 
 /* ---------- painted walls ---------- */
 :root {
-  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28 V17 C 14 9, 22 19, 38 13 S 64 5, 80 12 S 104 20, 122 11 S 150 3, 166 10 S 196 19, 212 9 S 232 6, 240 12 V28 Z'/%3E%3C/svg%3E");
+  --edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath d='M0 28 V17 C 14 9, 22 19, 38 13 S 64 5, 80 12 S 104 20, 122 11 S 150 3, 166 10 S 196 19, 212 9 S 234 20.4, 240 17 V28 Z'/%3E%3C/svg%3E");
   --drips: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 36'%3E%3Cpath d='M0 0 H300 V6 C 290 6, 288 9, 286 20 C 285 27, 278 27, 278 20 C 278 12, 270 7, 250 7 C 236 7, 233 10, 232 14 C 231 18, 226 18, 226 13 C 225 8, 200 7, 176 8 C 160 8, 158 12, 157 26 C 156 34, 146 34, 146 26 C 146 14, 140 8, 120 8 C 98 8, 94 11, 93 16 C 92 21, 86 21, 86 15 C 86 9, 66 7, 48 8 C 32 8, 30 12, 29 22 C 28 29, 20 29, 20 22 C 20 12, 12 6, 0 6 Z'/%3E%3C/svg%3E");
 }
 .upstream, .toolbox, .about { position: relative; isolation: isolate; margin-top: 90px; padding-block: 1px clamp(64px, 8vw, 110px); color: var(--text); border-image: linear-gradient(var(--band) 0 0) fill 0 / / 0 100vw; }
@@ -419,7 +419,7 @@ main { overflow-x: clip; }
 [data-theme="dark"] .toolbox  { --band: #182b5c; --doodle: #263f7e; }
 [data-theme="dark"] .about    { --band: #42173a; --doodle: #5c2552; }
 .upstream::before, .toolbox::before, .about::before { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; top: -26px; height: 28px; background: var(--band); -webkit-mask: var(--edge) 0 0 / 480px 100% repeat-x; mask: var(--edge) 0 0 / 480px 100% repeat-x; }
-.upstream::after, .toolbox::after, .about::after { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; bottom: -34px; height: 36px; background: var(--band); -webkit-mask: var(--drips) 0 0 / 600px 100% repeat-x; mask: var(--drips) 0 0 / 600px 100% repeat-x; }
+.upstream::after, .toolbox::after, .about::after { content: ""; position: absolute; z-index: -1; left: 50%; width: 100vw; margin-left: -50vw; bottom: -34px; height: 36px; background: var(--band); -webkit-mask: var(--drips) 0 0 / 300px 100% repeat-x; mask: var(--drips) 0 0 / 300px 100% repeat-x; }
 .toolbox::after { -webkit-mask-position: 410px 0; mask-position: 410px 0; }
 .work { margin-top: 40px; }
 .upstream .section-head h2, .toolbox .section-head h2, .about .section-head h2 { color: var(--text); text-shadow: .045em .045em 0 var(--shade), .08em .08em 0 rgba(0, 0, 0, .18); }
@@ -505,6 +505,40 @@ main { overflow-x: clip; }
   .pc-postmark { right: 132px; top: 30px; }
   .doodle-hide-sm { display: none; }
 }
+/* ---------- phones: the short version, with the rest one tap away ----------
+   js/site.js adds .folds and the .more buttons. Without JavaScript everything stays open. */
+.more { display: none; }
+@media screen and (max-width: 640px) {
+  .folds .more { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; color: var(--pen); background: none; border: 0; cursor: pointer; }
+  .folds .more-sign { position: relative; flex: none; width: 16px; height: 16px; }
+  .folds .more-sign::before, .folds .more-sign::after { content: ""; position: absolute; left: 0; top: 6.5px; width: 16px; height: 3px; background: currentColor; border-radius: 2px; }
+  .folds .more-sign::after { rotate: 90deg; transition: rotate .25s; }
+  .folds .more[aria-expanded="true"] .more-sign::after { rotate: 0deg; }
+
+  /* day job: heading and stamp on one line, the story folded under them */
+  .folds .entry { position: relative; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 0 8px; padding: 10px 0 8px; }
+  .folds .entry > div { display: contents; }
+  .folds .entry h4 { grid-column: 1; grid-row: 1; }
+  .folds .entry .stamp { grid-column: 2; grid-row: 1; justify-self: end; min-width: 0; padding-inline: 8px; }
+  .folds .entry .more { grid-column: 3; grid-row: 1; }
+  .folds .entry .more[aria-expanded="false"]::after { content: ""; position: absolute; inset: 0; }
+  .folds .entry p { display: none; grid-column: 1 / -1; grid-row: 2; padding-bottom: 8px; }
+  .folds .entry.open p { display: block; }
+
+  /* the later projects: a small photo, the name, the itch, the links */
+  .folds .card-short:not(.open) > article { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; align-content: start; padding: 18px 16px 10px; }
+  .folds .card-short:not(.open) .polaroid { grid-column: 1; grid-row: 1 / span 3; align-self: start; margin: 0; padding: 5px 5px 14px; }
+  .folds .card-short:not(.open) .polaroid::before { width: 54px; height: 18px; margin-left: -27px; top: -9px; }
+  .folds .card-short:not(.open) figcaption, .folds .card-short:not(.open) .done, .folds .card-short:not(.open) .parts { display: none; }
+  .folds .card-short:not(.open) :is(.card-no, h3, .complaint) { grid-column: 2; }
+  .folds .card-short:not(.open) h3 { margin: 5px 0 6px; font-size: 27px; }
+  .folds .card-short:not(.open) .complaint { margin: 0 0 8px; }
+  .folds .card-short:not(.open) .complaint .hand { font-size: 17.5px; line-height: 1.25; }
+  .folds .card-short:not(.open) .card-foot { grid-column: 1 / -1; }
+  .folds .card-short .card-foot { align-items: center; flex-wrap: nowrap; }
+  .folds .card-short .links { margin-right: auto; }
+}
+
 @media print {
   .trip, .tape, .doodle, .hero::after { display: none; }
   .hero, .upstream, .toolbox, .about { --text: #24211c; background: none; border-image: none; }

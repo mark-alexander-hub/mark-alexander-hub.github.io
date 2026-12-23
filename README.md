@@ -35,6 +35,7 @@ Motion: a pencil draws a line under the top bar as you scroll, the name drops in
 
 - **Words:** everything is in `index.html`. Each section starts with a comment such as `<!-- PROJECTS: things I made at home -->`.
 - **Add a project:** copy one `<li class="card …">` block in the PROJECTS section and change the text. Set `data-bay` to `pc`, `phone`, `web` or `data` (two are allowed, for example `"phone web"`). Then raise the number in the matching filter button(s) and in "Everything". The test checks that the counts match.
+- **Short cards on phones:** add `card-short` to a card's class and phones show only its small photo, name, itch, links and stamp, with a + for the rest. The day-job stories fold the same way. Bigger screens, and phones without JavaScript, show everything.
 - **Stickers:** `<li class="sticker st-yellow" style="--r:-6deg">Big words<small>small handwriting</small></li>`. Colours: `st-yellow`, `st-pink`, `st-blue`, `st-cream`, `st-green`; add `st-round` for a round one; `--r` is the tilt.
 - **Project pictures:** 720 × 540 WebP files in `img/`. `python -P -E tools/make-images.py` rebuilds them from each project's own `docs/` screenshots (the paths are at the top of the script). It blurs the local address in the Spare Eye screenshot.
 - **Share picture and icons** (`img/og.jpg`, `favicon.ico`, `apple-touch-icon.png`): start `node tools/serve.mjs`, then run `python -P -E tools/make-og.py`. It reuses the hello text and stickers from the page, and the icons come from `favicon.svg`.

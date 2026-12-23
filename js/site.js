@@ -81,6 +81,24 @@
     });
   });
 
+  // On phones the later projects and the day-job stories fold up (see "phones" in site.css).
+  // The headings, stamps and links always show; the button opens the rest.
+  $$('.card-short, .entry').forEach(function (box) {
+    var title = box.querySelector('h3, h4');
+    var foot = box.querySelector('.card-foot') || box;
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more';
+    more.setAttribute('aria-expanded', 'false');
+    more.setAttribute('aria-label', 'More about ' + title.textContent.trim());
+    more.innerHTML = '<span class="more-sign" aria-hidden="true"></span>';
+    more.addEventListener('click', function () {
+      more.setAttribute('aria-expanded', String(box.classList.toggle('open')));
+    });
+    foot.appendChild(more);
+  });
+  doc.classList.add('folds');
+
   // 4. Copy buttons (the winget command).
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -282,7 +300,8 @@
   var tags = $$('.tag').map(function (t) { return { el: t, a: 0, v: 0 }; });
   var magnets = finePointer ? $$('.btn, .bay') : [];
 
-  function measure() { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
+  var drift = 46; // how far section titles slide; never past the page margin on a phone
+  function measure() { drift = innerWidth <= 960 ? 16 : 46; maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); }
   measure();
   addEventListener('resize', measure, { passive: true });
   addEventListener('load', measure);
@@ -304,7 +323,7 @@
     for (var h = 0; h < heads.length; h++) {
       var r = heads[h].getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50) continue;
-      heads[h].style.translate = (((r.top + r.height / 2) / innerHeight - 0.5) * 46).toFixed(1) + 'px 0';
+      heads[h].style.translate = (((r.top + r.height / 2) / innerHeight - 0.5) * drift).toFixed(1) + 'px 0';
     }
 
     // stickers float at different depths: they follow the pointer and part as you scroll

@@ -100,6 +100,12 @@ async function click(selector) {
   for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x: box.x, y: box.y, button: 'left', clickCount: 1 });
   await pause(120);
 }
+// wait for a result instead of a fixed time, so a busy computer does not fail a good page
+async function until(expression, max = 8000) {
+  const end = Date.now() + max;
+  while (Date.now() < end) { if (await js(expression)) return true; await pause(80); }
+  return false;
+}
 const takeErrors = () => { const e = [...new Set(pageErrors)]; pageErrors = []; return e; };
 
 // ---------- 1. layout at many widths ----------
@@ -181,7 +187,7 @@ pl = await pull(0, 3000, -3000);
 const inside = await js(`(() => { const h = document.querySelector('.hero').getBoundingClientRect(), r = document.querySelector('.sticker .st-face').getBoundingClientRect(); return r.left >= h.left && r.right <= h.right && r.top >= h.top - 1 && r.bottom <= h.bottom; })()`);
 ok('stickers: cannot be dragged off the wall', inside, JSON.stringify(pl));
 await click('.tidy');
-await pause(1200);
+await until(`document.querySelectorAll('.sticker.away').length === 0 && document.querySelector('.tidy').hidden`);
 const tidied = await js(`({ away: document.querySelectorAll('.sticker.away').length, hidden: document.querySelector('.tidy').hidden })`);
 ok('stickers: "put them back" sends them home and hides itself', tidied.away === 0 && tidied.hidden, JSON.stringify(tidied));
 await load({ width: 1440, reduced: true });
@@ -218,8 +224,10 @@ for (const b of [...bays.slice(1), bays[0]]) {
 ok('filter total is 11 jobs', bays[0].count === 11 && bays.slice(1).reduce((n, b) => n + b.count, 0) >= 11);
 
 // ---------- 5. copy button and mail ----------
+await js(`(document.querySelector('.copy').scrollIntoView({ block: 'center', behavior: 'instant' }), true)`);
+await until(`(async () => { const at = () => { const r = document.querySelector('.copy').getBoundingClientRect(); return r.left + ',' + r.top; }; const a = at(); await new Promise(r => setTimeout(r, 400)); return a === at(); })()`); // the cards have stopped sliding
 await click('.copy');
-await pause(200);
+await until(`document.querySelector('.copy').classList.contains('copied')`, 1700);
 const copied = await js(`(() => { const b = document.querySelector('.copy'); return { cls: b.classList.contains('copied'), msg: b.getAttribute('data-msg'), live: document.getElementById('announce').textContent }; })()`);
 ok('copy button: confirms on click', copied.cls && !!copied.msg, `msg "${copied.msg}"`);
 if (copied.msg !== 'Copied!') note(`copy fell back in headless Edge: "${copied.msg}" (real browsers normally copy)`);
@@ -232,11 +240,35 @@ ok('email text: shown in full', mail.text === 'markalexander388@gmail.com', mail
 let errs = takeErrors();
 ok('buttons: no page errors', errs.length === 0, errs.join(' | '));
 
+// ---------- 5b. phones: short cards and folded day-job stories ----------
+await load({ width: 390, height: 844, reduced: true });
+const FOLD = `(() => { const seen = (e) => !!e && e.getClientRects().length > 0; const all = (q, r = document) => [...r.querySelectorAll(q)];
+  return { short: all('.card-short').length, entries: all('.entry').length,
+    closed: all('.card-short .done, .entry p').filter(seen).length,
+    kept: all('.card-short, .entry').every(b => seen(b.querySelector('h3, h4')) && seen(b.querySelector('.stamp')) && all('.links a, .complaint', b).every(seen)),
+    small: all('.more').filter(b => { const q = b.getBoundingClientRect(); return q.width < 44 || q.height < 44; }).length,
+    off: all('.section-head h2').filter(h => h.getBoundingClientRect().left < 0).length }; })()`;
+const fold = await js(FOLD);
+ok('phone: 5 short cards and 10 day-job stories start folded', fold.short === 5 && fold.entries === 10 && fold.closed === 0, JSON.stringify(fold));
+ok('phone: every folded heading, stamp, itch and link still shows', fold.kept);
+ok('phone: the open buttons are big enough to tap', fold.small === 0, `${fold.small} too small`);
+await click('.card-short .more');
+await click('.entry .more');
+const opened = await js(`[...document.querySelectorAll('.card-short.open .done, .entry.open p')].filter(e => e.getClientRects().length).length + '/' + document.querySelectorAll('.more[aria-expanded="true"]').length`);
+ok('phone: tapping opens a card and a story', opened === '2/2', opened);
+await load({ width: 390, height: 844 });
+const cut = await js(`(async () => { const out = []; for (const h of document.querySelectorAll('.section-head h2')) for (const at of ['start', 'end']) { h.scrollIntoView({ block: at, behavior: 'instant' }); await new Promise(r => setTimeout(r, 200)); const x = h.getBoundingClientRect().left; if (x < 0) out.push(h.textContent + ' ' + Math.round(x)); } return out; })()`);
+ok('phone: section titles never slide off the left edge', cut.length === 0, cut.join(', '));
+await load({ width: 1440 });
+const wide = await js(`(() => { const seen = (e) => e.getClientRects().length > 0; return { text: [...document.querySelectorAll('.card .done, .entry p')].every(seen), more: [...document.querySelectorAll('.more')].filter(seen).length }; })()`);
+ok('desktop: nothing is folded and no open buttons show', wide.text && wide.more === 0, JSON.stringify(wide));
+
 // ---------- 6. night shift switch ----------
 await load({ width: 1280, clearStorage: true });
 let th = await js(`({ theme: document.documentElement.dataset.theme, pressed: document.querySelector('.switch').getAttribute('aria-pressed') })`);
 ok('theme: day shift when the system is light', th.theme === 'light' && th.pressed === 'false', JSON.stringify(th));
 await click('.switch');
+await until(`localStorage.getItem('theme') === 'dark'`);
 th = await js(`({ theme: document.documentElement.dataset.theme, pressed: document.querySelector('.switch').getAttribute('aria-pressed'), saved: localStorage.getItem('theme'), meta: document.querySelector('meta[name=theme-color]').content })`);
 ok('theme: switch turns on night shift and saves it', th.theme === 'dark' && th.pressed === 'true' && th.saved === 'dark' && th.meta === '#161a20', JSON.stringify(th));
 await load({ width: 1280 });
@@ -246,7 +278,7 @@ await load({ width: 1280, scheme: 'dark', clearStorage: true });
 th = await js(`document.documentElement.dataset.theme`);
 ok('theme: night shift when the system is dark', th === 'dark', th);
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
-await pause(250);
+await until(`document.documentElement.dataset.theme === 'light'`);
 th = await js(`document.documentElement.dataset.theme`);
 ok('theme: follows the system live while nothing is saved', th === 'light', th);
 errs = takeErrors();
@@ -279,8 +311,11 @@ const nojs = await js(`(() => {
     stickers: [...document.querySelectorAll('.sticker')].filter(s => Number(getComputedStyle(s).opacity) > 0.9).length,
     name: document.querySelector('.name').textContent.replace(/\\s+/g, ' ').trim() };
 })()`);
+await load({ width: 390, height: 844 });
+const nojsPhone = await js(`[...document.querySelectorAll('.card .done, .entry p')].filter(e => !e.getClientRects().length).length`);
 await send('Emulation.setScriptExecutionDisabled', { value: false });
 ok('no JavaScript: page still complete', nojs.cards === 11 && nojs.stamps === nojs.total && nojs.stickers === 6 && nojs.name === 'Mark Isidore Nicholas Alexander', JSON.stringify(nojs));
+ok('no JavaScript: nothing is folded away on a phone', nojsPhone === 0, `${nojsPhone} hidden`);
 ok('no JavaScript: email still readable', nojs.mail.includes('[at]'), nojs.mail);
 takeErrors();
 
