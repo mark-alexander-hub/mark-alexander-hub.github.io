@@ -155,8 +155,7 @@
 })();
 
 // ===================================================================
-// Motion and paint layer: a pencil that draws as you scroll, the name
-// dropping in, stickers that drift with the pointer, cards that glide in,
+// Motion and paint layer: the name dropping in, stickers that drift with the pointer, cards that glide in,
 // filters that slide, swinging tags, tape strips and sketchbook doodles.
 // Decoration only. With reduced motion the static parts stay and nothing moves.
 // ===================================================================
@@ -165,16 +164,6 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root = document.documentElement;
-
-  // ---- a pencil draws a line under the top bar as you read down the page
-  var bar = document.querySelector('.topbar');
-  if (bar) {
-    var trip = document.createElement('div');
-    trip.className = 'trip';
-    trip.setAttribute('aria-hidden', 'true');
-    trip.innerHTML = '<span class="trip-fill"></span><svg class="trip-pencil" viewBox="0 0 46 14"><path d="M2 7 L9 3.2 H40 Q44 3.2 44 7 Q44 10.8 40 10.8 H9 Z" fill="#f2b134" stroke="#24211c" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 3.2 L2 7 L9 10.8 Z" fill="#f3d9b1" stroke="#24211c" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 7 L4.6 5.6 V8.4 Z" fill="#1d3b8f"/><path d="M36 3.2 V10.8" stroke="#24211c" stroke-width="1.2"/><path d="M38 3.6 H43 Q44 3.6 44 7 Q44 10.4 43 10.4 H38 Z" fill="#f2a6a0"/><path d="M12 7 H34" stroke="#c98a12" stroke-width="1"/></svg>';
-    bar.appendChild(trip);
-  }
 
   // ---- the name, letter by letter (screen readers get the plain text)
   var name = document.querySelector('.name');
@@ -212,7 +201,7 @@
     tapes.push({ track: t.firstChild, x: 0, dir: extra ? 1 : -1 });
   }
   tape('.projects', ['Made at home', 'Fixed, with a way back', 'Old phones, new jobs', 'Plain words, no account', 'Built in Bangalore', 'Checked, not hoped']);
-  tape('.toolbox', ['Backups that restore', '11 pull requests merged', 'Four languages', 'Small, careful tools', 'Say hello'], 'tape-2');
+  tape('.toolbox', ['Backups that restore', '12 pull requests merged', 'Four languages', 'Small, careful tools', 'Say hello'], 'tape-2');
 
   // ---- sketchbook doodles in the margins (pen lines, not pictures)
   var D = {

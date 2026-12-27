@@ -29,7 +29,7 @@ Live at https://mark-alexander.pages.dev/ (Cloudflare) and https://mark-alexande
 | Off the clock | About me, sticky notes, degrees and certificates |
 | Say hello | A postcard: email, LinkedIn, GitHub |
 
-Motion: a pencil draws a line under the top bar as you scroll, the name drops in letter by letter, the stickers slap on and drift with the mouse, you can peel one off and stick it somewhere else, cards glide in, filters slide the cards into place, tags swing, tape strips run, doodles turn, and night mode spreads out from the switch. With "reduce motion" switched on in the system, none of it moves by itself.
+Motion: one pencil line draws itself down the page as you scroll, rules the day-job booklet and ends in a ring around "Email me", the name drops in letter by letter, the stickers slap on and drift with the mouse, you can peel one off and stick it somewhere else, cards glide in, filters slide the cards into place, tags swing, tape strips run, doodles turn, and night mode spreads out from the switch. With "reduce motion" switched on in the system, none of it moves by itself.
 
 ## How to change things
 
@@ -93,6 +93,7 @@ index.html            the page
 css/site.css          all styles, day and night
 js/site.js            switch, stamps, filters, copy, email, then the motion and paint layer
 js/stickers.js        peeling the stickers off the wall and sticking them somewhere else
+js/trail.js           the pencil line that draws itself as you scroll
 img/                  project pictures (WebP) and the share picture
 fonts/                self-hosted fonts and their licences
 favicon.svg, favicon.ico, apple-touch-icon.png

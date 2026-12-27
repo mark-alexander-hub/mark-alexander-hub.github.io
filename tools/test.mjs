@@ -157,8 +157,13 @@ const st3 = await js(`[...document.querySelectorAll('.sticker')].map(x => ({ o: 
 ok('hero: all 6 stickers are on the wall', st3.length === 6 && st3.every((x) => x.o > 0.9), JSON.stringify(st3));
 await js(`(window.scrollTo({ top: (document.documentElement.scrollHeight - innerHeight) / 2, behavior: 'instant' }), true)`);
 await pause(1200);
-const pen = await js(`({ p: Number(getComputedStyle(document.documentElement).getPropertyValue('--p')), pencil: !!document.querySelector('.topbar .trip-pencil') })`);
-ok('pencil line follows the scroll', pen.pencil && pen.p > 0.35 && pen.p < 0.65, JSON.stringify(pen));
+const inkDrawn = () => js(`(() => { const q = [...document.querySelectorAll('.trail .ink')], seen = q.filter(x => { const r = x.ownerSVGElement.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }); return { p: Math.max(...seen.map(x => 1 - parseFloat(x.style.strokeDashoffset) / parseFloat(x.style.strokeDasharray))), parts: q.length, pencil: !!document.querySelector('.trail-pencil') }; })()`);
+const pen = await inkDrawn();
+ok('pencil line follows the scroll', pen.pencil && pen.parts === 8 && pen.p > 0.2 && pen.p < 0.8, JSON.stringify(pen));
+await js(`(window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }), true)`);
+await pause(2000);
+const penEnd = await inkDrawn();
+ok('pencil line finishes at the postcard', penEnd.p > 0.999, JSON.stringify(penEnd));
 
 // ---------- 3b. peeling the stickers (real mouse and touch input) ----------
 const stickerAt = (i) => js(`(() => { const s = document.querySelectorAll('.sticker')[${i}], r = s.querySelector('.st-face').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, folded: getComputedStyle(s.querySelector('.st-back')).visibility === 'visible', glue: s.classList.contains('away'), tidy: !document.querySelector('.tidy').hidden }; })()`);
